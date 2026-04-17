@@ -12,22 +12,5 @@ Capas:
 
 ---
 
-## Justificación
-
-Permite escalabilidad, mantenimiento y separación de responsabilidades.
-
----
-
-## Patrones utilizados
-
-- MVC
-- REST
-- Service Layer
-
----
-
-## Separación de capas
-
-Frontend
-Backend
-API Integration
+aqui poner patrones GOf
+con justificación y imagen
