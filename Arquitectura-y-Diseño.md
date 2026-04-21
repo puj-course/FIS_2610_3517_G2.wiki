@@ -67,28 +67,6 @@ Roles de patron:
 * **H2HStrategy (Estrategia concreta):** Calcula la probabilidad en función del historial de enfrentamientos directos entre los dos jugadores.
 
 * **ProbabilityService (Contexto):** Mantiene una referencia a la estrategia activa y delega el cálculo mediante calculate(), sin importarle cuál algoritmo está usando en ese momento.
----
-### Patrón 3 — Builder (Creacional)
-
-**Aplicado en:** HU-S7-JP2 — Crear DTO de resultado de probabilidad
-
-###  Justificacion
-
-* **¿Por qué este patrón?** El objeto de respuesta ProbabilityResponseDTO agrupa múltiples campos que se construyen en fases distintas del proceso de cálculo. Construirlo con un único constructor genera código frágil: es fácil olvidar un campo o asignarlo en el orden incorrecto.
-
-* **¿Qué problema resuelve?** Separa el proceso de construcción del objeto de su representación final. Cada campo se asigna de forma explícita y encadenada, con nombres que documentan la intención en cada paso.
-
-* **¿Qué ventaja ofrece?** El código de construcción queda legible y ordenado. El builder es independiente del servicio que lo usa, cumpliendo el Principio de Responsabilidad Única (SRP). Permite además construir variantes del DTO reutilizando los mismos métodos encadenados.
-
-Diseño
-
-<img width="614" height="225" alt="image" src="https://github.com/user-attachments/assets/1067383a-9c98-4b29-8d50-692ac67152ea" />
-
-Roles del patrón:
-
-* **ProbabilityResponseBuilder (Builder):** Clase que construye el objeto paso a paso. Cada método asigna un campo y retorna self para permitir el encadenamiento fluido de llamadas (fluent interface).
-
-* **ProbabilityResponseDTO (Producto):** El objeto final que se construye. No se instancia directamente por el cliente; se obtiene únicamente llamando a build() al final de la cadena.
 
 ---
 ### Patrón 4 — Facade (Estructural)
