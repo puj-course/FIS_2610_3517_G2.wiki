@@ -40,6 +40,21 @@ El Backend organiza los componentes en tres niveles: los controllers (MatchContr
 
 <img width="1018" height="452" alt="image" src="https://github.com/user-attachments/assets/080d9f33-9cfd-4155-ba68-ebe663bf6b26" />
 
+---
+
+# Base de datos Diagrama
+
+El diagrama de base de datos ilustra la estructura relacional detrás de la base de datos PostgreSQL de OddsEngine. Refleja las cinco tablas que soportan el dominio de análisis de apuestas en tenis y cómo se relacionan entre sí.
+
+La tabla matches almacena toda la información de cada partido: datos de ambos jugadores **(id, nombre, país, ranking)**, información del torneo **(nombre, superficie, categoría, ubicación)**, fecha, estado y marcador. La tabla combinations representa una apuesta combinada creada por el usuario, con sus timestamps de creación y actualización. 
+
+La tabla selections actúa como tabla intermedia entre combinations y matches: cada selección referencia una combinada mediante combination_id (FK) y almacena una copia desnormalizada de los datos del partido para garantizar consistencia histórica aunque el partido cambie de estado. La tabla player_stats almacena las estadísticas de rendimiento de cada jugador: **win rates globales y por superficie (arcilla, dura, hierba), forma reciente, total de partidos y títulos**. 
+
+Finalmente, la tabla head_to_head registra el historial de enfrentamientos directos entre dos jugadores con player1_wins y player2_wins, siendo la fuente de datos principal para la H2HStrategy del cálculo de probabilidad.
+
+<img width="1096" height="704" alt="image" src="https://github.com/user-attachments/assets/19f92773-1d31-4d3a-aefd-17ba55e1c628" />
+
+
 
 
 
