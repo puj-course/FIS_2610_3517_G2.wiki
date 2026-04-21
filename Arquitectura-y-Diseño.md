@@ -69,7 +69,7 @@ Roles de patron:
 * **ProbabilityService (Contexto):** Mantiene una referencia a la estrategia activa y delega el cálculo mediante calculate(), sin importarle cuál algoritmo está usando en ese momento.
 
 ---
-### Patrón 4 — Facade (Estructural)
+### Patrón 3 — Facade (Estructural)
 
 **Aplicado en:** HU-S7-DV1 — Crear endpoints de probabilidad combinada
 
@@ -98,7 +98,7 @@ Roles del patron:
 * **ProbabilityFactor (Subsistema de datos):** Estructura que representa cada factor de cálculo (nombre, peso, valor). La fachada lo usa para construir el breakdown del resultado final.
 
 ---
-### Patrón 5 Comportamental — Strategy
+### Patrón 4 Comportamental — Strategy
 
 ###  Justificacion
 
@@ -123,7 +123,7 @@ Roles del patron
 * **MatchService (Contexto):** Mantiene una referencia al proveedor activo (-Provider) y delega las operaciones de obtención de datos mediante get_matches() y get_match_by_id(id). No sabe, ni le importa, cuál implementación concreta está usando en ese momento.
 
 ---
-### Patrón 6 Comportamental — Template Method
+### Patrón 5 Comportamental — Template Method
 
 **Aplicado en:** HU-S7-JP1 / HU-S7-DV1 — Cálculo de probabilidad individual y combinada
 
@@ -140,7 +140,7 @@ Diseño
 <img width="1100" height="783" alt="image" src="https://github.com/user-attachments/assets/a3818356-e216-4c72-af03-369c2425c88b" />
 
 ---
-### Patrón 7 Creacional — Singleton
+### Patrón 6 Creacional — Singleton
 
 Justificacion
 
