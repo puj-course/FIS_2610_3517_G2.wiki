@@ -162,6 +162,30 @@ Diseño
 <img width="1100" height="783" alt="image" src="https://github.com/user-attachments/assets/a3818356-e216-4c72-af03-369c2425c88b" />
 
 ---
+### Patrón 7 Creacional — Singleton
+
+Justificacion
+
+* **¿Por qué este patrón?** El módulo storage necesita garantizar que toda la aplicación trabaje con una única instancia de almacenamiento en memoria (InMemoryStorage). Esto evita inconsistencias de datos y asegura que todos los servicios compartan el mismo estado.
+
+* **¿Qué problema resuelve?** Evita la creación de múltiples instancias de almacenamiento que podrían generar estados duplicados o desincronizados. Centraliza el acceso al almacenamiento mediante un único punto controlado (get_storage()).
+
+* **¿Qué ventaja ofrece?** Permite que cualquier parte del sistema acceda al mismo almacenamiento compartido sin necesidad de pasar instancias manualmente. Facilita el mantenimiento del estado global y simplifica la gestión de memoria en entornos de desarrollo o pruebas.
+
+Diseño
+
+
+<img width="820" height="1030" alt="WhatsApp Image 2026-04-21 at 10 19 24 AM" src="https://github.com/user-attachments/assets/dd10e71a-c35e-47db-a330-c1e3a02cadc5" />
+
+
+Roles del patron
+
+* **InMemoryStorage (Clase Singleton):** Representa la instancia única que almacena los datos en memoria mediante -data: dict. Provee operaciones CRUD como save, get, delete, list y clear. No se instancia directamente desde fuera del módulo.
+
+* **storage (Módulo — Controlador del Singleton):** Implementa la lógica del patrón mediante la variable privada -_storage. Expone +get_storage() que crea la instancia solo si no existe y luego retorna siempre la misma. También permite reiniciar el estado con +reset_storage() y manejar atributos adicionales.
+
+* **Servicios (bet_services) (Cliente):** Acceden al almacenamiento únicamente a través de get_storage(), sin conocer detalles de implementación ni preocuparse por la creación de la instancia. Todos los servicios comparten la misma referencia al almacenamiento.
+---
 
 # Conclusiones — Impacto en el diseño del sistema
 
