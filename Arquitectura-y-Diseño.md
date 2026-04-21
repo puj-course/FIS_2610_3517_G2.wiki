@@ -145,6 +145,23 @@ Roles del patron
 * **MatchService (Contexto):** Mantiene una referencia al proveedor activo (-Provider) y delega las operaciones de obtención de datos mediante get_matches() y get_match_by_id(id). No sabe, ni le importa, cuál implementación concreta está usando en ese momento.
 
 ---
+### Patrón 6 Comportamental — Template Method
+
+**Aplicado en:** HU-S7-JP1 / HU-S7-DV1 — Cálculo de probabilidad individual y combinada
+
+Justificacion
+
+* **¿Por qué este patrón?** El cálculo de probabilidad individual y el cálculo de probabilidad combinada comparten el mismo esqueleto de pasos. Sin embargo, cada flujo varía en cómo obtiene los datos y cómo clasifica el resultado. Template Method define ese esqueleto en una clase base y permite que cada subclase sobreescriba únicamente los pasos que difieren.
+
+* **¿Qué problema resuelve?** Elimina la duplicación de código entre calculate_individual y calculate_combination, que antes repetían la misma secuencia de pasos en métodos separados dentro del mismo servicio. Centraliza la estructura del algoritmo en un único lugar.
+
+* **¿Qué ventaja ofrece?** Permite agregar nuevos tipos de cálculo (por ejemplo, probabilidad por torneo o por ronda) creando una nueva subclase que sobreescriba solo los pasos necesarios, sin modificar la lógica compartida. El código base permanece intacto ante nuevas variaciones.
+
+Diseño
+
+<img width="1100" height="783" alt="image" src="https://github.com/user-attachments/assets/a3818356-e216-4c72-af03-369c2425c88b" />
+
+---
 
 # Conclusiones — Impacto en el diseño del sistema
 
